@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DevTrack - a simple internship application tracker built with HTML, CSS and JavaScript.">
+  <title>DevTrack | Internship Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">D</span> DevTrack</a>
+    <span class="top-note">Keep your career moving.</span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">YOUR CAREER WORKSPACE</p>
+        <h1>Internship applications,<br><span>under control.</span></h1>
+        <p class="subtext">Save opportunities, track each application and keep your next step clear.</p>
+      </div>
+      <div class="intro-chip"><span class="pulse"></span> Your progress, in one place</div>
+    </section>
+
+    <section class="stats" aria-label="Application summary">
+      <article class="stat-card"><span>Total applications</span><strong id="totalCount">0</strong></article>
+      <article class="stat-card"><span>Applied</span><strong id="appliedCount">0</strong></article>
+      <article class="stat-card"><span>Interviews</span><strong id="interviewCount">0</strong></article>
+      <article class="stat-card"><span>Offers</span><strong id="offerCount">0</strong></article>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading">
+        <div><p class="eyebrow">APPLICATIONS</p><h2>Your tracker</h2></div>
+        <button class="primary-btn" id="openFormBtn" type="button">＋ Add application</button>
+      </div>
+
+      <form id="applicationForm" class="form-panel hidden">
+        <div class="form-heading"><h3 id="formTitle">Add an application</h3><button type="button" class="icon-btn" id="closeFormBtn" aria-label="Close form">×</button></div>
+        <input type="hidden" id="editId">
+        <div class="form-grid">
+          <label>Company name<input id="company" type="text" placeholder="e.g. Zoho" required maxlength="60"></label>
+          <label>Role<input id="role" type="text" placeholder="e.g. Software Developer Intern" required maxlength="80"></label>
+          <label>Application date<input id="date" type="date" required></label>
+          <label>Status
+            <select id="status">
+              <option>Wishlist</option><option>Applied</option><option>Assessment</option><option>Interview</option><option>Offer</option><option>Rejected</option>
+            </select>
+          </label>
+          <label class="full">Job link (optional)<input id="link" type="url" placeholder="https://company.com/careers"></label>
+          <label class="full">Notes (optional)<textarea id="notes" rows="2" placeholder="Contact person, next steps, or reminders..."></textarea></label>
+        </div>
+        <div class="form-actions"><button type="button" class="secondary-btn" id="cancelBtn">Cancel</button><button class="primary-btn" type="submit">Save application</button></div>
+      </form>
+
+      <div class="toolbar">
+        <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search company or role..." aria-label="Search applications"></div>
+        <select id="filterStatus" aria-label="Filter by status">
+          <option value="All">All statuses</option><option>Wishlist</option><option>Applied</option><option>Assessment</option><option>Interview</option><option>Offer</option><option>Rejected</option>
+        </select>
+      </div>
+
+      <div id="applicationList" class="application-list"></div>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">↗</div><h3>No applications yet</h3>
+        <p>Add your first opportunity to start tracking your internship journey.</p>
+        <button class="secondary-btn" id="emptyAddBtn" type="button">Add your first application</button>
+      </div>
+    </section>
+    <footer>DevTrack <span>•</span> Built with HTML, CSS & JavaScript</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
